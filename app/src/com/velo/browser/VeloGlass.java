@@ -122,8 +122,8 @@ final class VeloGlass {
         if (scale != a.scale) {
             a.scale = scale;
             a.softScale = scale * a.sharp.getWidth() / a.soft.getWidth();
-            a.sharpShader = shader(a.sharp, scale);
-            a.softShader = shader(a.soft, a.softScale);
+            a.sharpShader = shader(a.sharp, scale, dm.widthPixels, dm.heightPixels);
+            a.softShader = shader(a.soft, a.softScale, dm.widthPixels, dm.heightPixels);
             artVersion++;
         }
         return a;
@@ -158,13 +158,14 @@ final class VeloGlass {
         out[2] = bl / (255f * px.length);
     }
 
-    private static BitmapShader shader(Bitmap b, float scale) {
+    private static BitmapShader shader(Bitmap b, float scale, int viewW, int viewH) {
         BitmapShader s = new BitmapShader(b, Shader.TileMode.MIRROR, Shader.TileMode.MIRROR);
         if (Build.VERSION.SDK_INT >= 33) {
             s.setFilterMode(BitmapShader.FILTER_MODE_LINEAR);
         }
         Matrix m = new Matrix();
         m.setScale(scale, scale);
+        m.postTranslate((viewW - b.getWidth() * scale) * 0.5f, (viewH - b.getHeight() * scale) * 0.5f);
         s.setLocalMatrix(m);
         return s;
     }
@@ -270,10 +271,7 @@ final class VeloGlass {
     }
 
     static Backdrop room(final View v, int mode, float cornerDp) {
-        Backdrop b = new Backdrop(v.getResources(), mode, cornerDp);
-        if (!on(v.getContext())) {
-            b.plain(mode == LIGHT ? VeloTheme.LIGHT_BG : mode == DARK ? VeloTheme.DARK_BG : VeloTheme.INCOGNITO_BG);
-        }
+        Backdrop b = new Backdrop(v.getResources(), mode, cornerDp, on(v.getContext()));
         boolean first = !(v.getBackground() instanceof Backdrop);
         if (!first) {
             b.drift.set((Backdrop) v.getBackground()); // rebuilt in place: the waves go on from where they were
@@ -441,6 +439,7 @@ final class VeloGlass {
         private final Set<Pane> panes = Collections.newSetFromMap(new WeakHashMap<Pane, Boolean>());
         private final List<Pane> scratch = new ArrayList<>();
         private final Object floor;
+        private final boolean liquidRoom;
         /** The part of the picture that lies at the top-left corner, in screen pixels. */
         private float atX;
         private float atY;
@@ -456,12 +455,13 @@ final class VeloGlass {
         private Drawable over;
         private int version;
 
-        private Backdrop(Resources res, int mode, float cornerDp) {
+        private Backdrop(Resources res, int mode, float cornerDp, boolean liquidRoom) {
             this.res = res;
             this.mode = mode;
+            this.liquidRoom = liquidRoom;
             dp = res.getDisplayMetrics().density;
             corner = cornerDp * dp;
-            floor = newShader(FLOOR);
+            floor = liquidRoom ? newShader(FLOOR) : null;
             edge.setStyle(Paint.Style.STROKE);
             edge.setStrokeWidth(Math.max(1f, dp));
         }

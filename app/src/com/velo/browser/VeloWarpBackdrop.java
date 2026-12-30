@@ -52,7 +52,7 @@ final class VeloWarpBackdrop extends Drawable {
     private int ground;
 
     VeloWarpBackdrop on(android.content.Context ctx) {
-        ground = VeloGlass.on(ctx) ? 0 : stealth ? VeloTheme.INCOGNITO_BG : dark ? 0xFF07090F : 0xFFF5F7FA;
+        ground = 0;
         return this;
     }
 
