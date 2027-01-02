@@ -57,12 +57,12 @@ def main():
 
     # Gate 2: Package identity, exact VERSION sync, and minSdkVersion == 24 matching d8 --min-api 24
     badging = subprocess.check_output([aapt2, "dump", "badging", apk], text=True)
-    assert "name='com.velo.browser'" in badging, badging[:400]
+    assert "name='com.velo.browser.custom'" in badging, badging[:400]
     assert f"versionName='{version}'" in badging, f"versionName mismatch in badging:\n{badging[:400]}"
     assert f"versionCode='{expected_vcode}'" in badging, f"versionCode mismatch in badging:\n{badging[:400]}"
     assert ("minSdkVersion:'24'" in badging or "sdkVersion:'24'" in badging), f"minSdkVersion must be 24:\n{badging[:400]}"
     assert "application-label:'Velo'" in badging, f"Label must be Velo:\n{badging[:400]}"
-    print(f"[Gate 2/8 PASS] Identity & version synced: com.velo.browser v{version} (code={expected_vcode}, minSdk=24)")
+    print(f"[Gate 2/8 PASS] Identity & version synced: com.velo.browser.custom v{version} (code={expected_vcode}, minSdk=24)")
 
     # Gate 3: Pure native lightweight footprint (< 5.00 MB hard requirement, zero legacy/Firebase/Kotlin bloat)
     size_mb = os.path.getsize(apk) / (1024 * 1024)

@@ -17,7 +17,7 @@ import java.io.FileNotFoundException;
  */
 public final class VeloOtaFileProvider extends ContentProvider {
 
-    public static final String AUTHORITY = "com.velo.browser.otafileprovider";
+    public static final String AUTHORITY = "com.velo.browser.custom.otafileprovider";
     public static final String APK_MIME = "application/vnd.android.package-archive";
     private static final String OTA_DIR = "ota";
     private static final String OTA_FILE = "velo-update.apk";

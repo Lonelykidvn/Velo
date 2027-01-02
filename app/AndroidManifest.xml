@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.velo.browser">
+    package="com.velo.browser.custom">
 
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
     <uses-feature android:name="android.hardware.microphone" android:required="false"/>
@@ -250,7 +250,7 @@
 
         <provider
             android:name="com.velo.browser.VeloOtaFileProvider"
-            android:authorities="com.velo.browser.otafileprovider"
+            android:authorities="com.velo.browser.custom.otafileprovider"
             android:exported="false"
             android:grantUriPermissions="true"/>
 
@@ -272,7 +272,7 @@
             android:label="@string/assistant_name"
             android:theme="@style/VeloAssistantTheme"
             android:exported="true"
-            android:taskAffinity="com.velo.browser.assistant"
+            android:taskAffinity="com.velo.browser.custom.assistant"
             android:excludeFromRecents="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize|stateHidden"
@@ -283,7 +283,7 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
             <intent-filter>
-                <action android:name="com.velo.browser.action.ASSISTANT_VOICE"/>
+                <action android:name="com.velo.browser.custom.action.ASSISTANT_VOICE"/>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>

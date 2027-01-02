@@ -7,8 +7,8 @@
         android:shortcutShortLabel="@string/assistant_short"
         android:shortcutLongLabel="@string/assistant_name">
         <intent
-            android:action="com.velo.browser.action.ASSISTANT_VOICE"
-            android:targetPackage="com.velo.browser"
+            android:action="com.velo.browser.custom.action.ASSISTANT_VOICE"
+            android:targetPackage="com.velo.browser.custom"
             android:targetClass="com.velo.browser.VeloAssistantActivity"/>
     </shortcut>
     <shortcut
@@ -19,7 +19,7 @@
         android:shortcutLongLabel="@string/shortcut_youtube">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="com.velo.browser"
+            android:targetPackage="com.velo.browser.custom"
             android:targetClass="com.velo.browser.VeloBrowserActivity"
             android:data="https://m.youtube.com/"/>
     </shortcut>

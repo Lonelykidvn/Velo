@@ -352,7 +352,7 @@ public class Velo121FeaturesTest {
             mfFile = new File("AndroidManifest.xml");
         }
         String mf = new String(Files.readAllBytes(mfFile.toPath()), StandardCharsets.UTF_8);
-        assert mf.contains("package=\"com.velo.browser\"") : "Manifest must use com.velo.browser";
+        assert mf.contains("package=\"com.velo.browser.custom\"") : "Manifest must use com.velo.browser.custom";
         assert !mf.contains("netease") && !mf.contains("cloudmusic") : "Legacy package leak in Manifest";
         assert mf.contains("android.permission.MODIFY_AUDIO_SETTINGS") : "Missing MODIFY_AUDIO_SETTINGS";
 

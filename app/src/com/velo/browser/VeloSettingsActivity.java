@@ -362,7 +362,7 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
         body.addView(emptyView);
 
         TextView about = VeloTheme.text(this, "Velo " + VeloUpdateManager.getCurrentInstalledVersion(this)
-                + " • com.velo.browser", 12f, VeloTheme.textSecondary(this, incognito), false);
+                + " • " + getPackageName(), 12f, VeloTheme.textSecondary(this, incognito), false);
         about.setGravity(Gravity.CENTER);
         about.setPadding(0, dp(22), 0, dp(4));
         body.addView(about);

@@ -95,6 +95,7 @@ final class VeloGlass {
     private static final Art[] ARTS = new Art[3];
     /** Goes up when a picture is laid out for another screen size. */
     private static int artVersion;
+    private static volatile String appPkg = "com.velo.browser.custom";
 
     /** Main thread only. Null when the picture cannot be loaded (out of memory): the callers paint plain colours. */
     private static Art art(Resources res, int mode) {
@@ -104,7 +105,7 @@ final class VeloGlass {
             BitmapFactory.Options o = new BitmapFactory.Options();
             o.inScaled = false;
             int id = res.getIdentifier(mode == DARK ? "velo_glass_dark" : mode == LIGHT ? "velo_glass_light"
-                    : "velo_glass_incognito", "drawable", "com.velo.browser");
+                    : "velo_glass_incognito", "drawable", appPkg);
             a = new Art();
             try {
                 a.sharp = id != 0 ? BitmapFactory.decodeResource(res, id, o) : null;
@@ -271,6 +272,7 @@ final class VeloGlass {
     }
 
     static Backdrop room(final View v, int mode, float cornerDp) {
+        appPkg = v.getContext().getPackageName();
         Backdrop b = new Backdrop(v.getResources(), mode, cornerDp, on(v.getContext()));
         boolean first = !(v.getBackground() instanceof Backdrop);
         if (!first) {
@@ -798,6 +800,7 @@ final class VeloGlass {
         private int drawnArt;
 
         Pane(Context ctx, float cornerDp, int tint) {
+            appPkg = ctx.getPackageName();
             res = ctx.getResources();
             dp = res.getDisplayMetrics().density;
             this.cornerDp = cornerDp;

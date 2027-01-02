@@ -205,7 +205,7 @@ public class Velo123FeaturesTest {
         assert mf.contains("android.intent.action.ASSIST") : "selectable as the digital assistant";
         int a = mf.indexOf("VeloAssistantActivity\"");
         String act = mf.substring(a, mf.indexOf("</activity>", a));
-        assert act.contains("taskAffinity=\"com.velo.browser.assistant\"") : "never brings the browser forward";
+        assert act.contains("taskAffinity=\"com.velo.browser.custom.assistant\"") : "never brings the browser forward";
         assert act.contains("excludeFromRecents=\"true\"") && act.contains("VeloAssistantTheme");
         assert mf.contains("android.service.quicksettings.action.QS_TILE") && mf.contains("BIND_QUICK_SETTINGS_TILE");
         assert mf.contains("com.android.alarm.permission.SET_ALARM");

@@ -176,7 +176,7 @@ final class VeloAssistantEar implements RecognitionListener {
         i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
         i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1200L);
         i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1000L);
-        i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, "com.velo.browser");
+        i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, "com.velo.browser.custom");
         return i;
     }
 

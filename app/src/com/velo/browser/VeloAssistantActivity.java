@@ -70,7 +70,7 @@ public final class VeloAssistantActivity extends Activity {
     private static final String TAG = "VeloAssistant";
     public static final String EXTRA_VOICE = "velo_assistant_voice";
     static final String EXTRA_PAGE = "velo_assistant_page";
-    public static final String ACTION_VOICE = "com.velo.browser.action.ASSISTANT_VOICE";
+    public static final String ACTION_VOICE = "com.velo.browser.custom.action.ASSISTANT_VOICE";
     private static final int REQ_MIC = 7301;
     private static final int REQ_SYSTEM_SPEECH = 7302;
     private static final int REQ_PHONE = 7303;
